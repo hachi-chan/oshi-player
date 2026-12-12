@@ -186,7 +186,7 @@ body[data-world=kg] .marq.m2{-webkit-text-stroke:0;color:var(--a);opacity:.9}
 #loader .lm i{font-style:normal;color:#c9ff3a}
 #loader .lb{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 #loader .pct{font:700 clamp(40px,8vw,110px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#enter{white-space:nowrap;flex:none;padding:16px 26px;border-radius:40px;background:#c9ff3a;color:#0b0b0d;font:700 13px/1 "Space Grotesk",sans-serif;letter-spacing:.2em;opacity:0;pointer-events:none;transition:opacity .6s,transform .9s var(--ease);transform:translateY(12px)}
+#enter{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none;padding:16px 26px;border-radius:40px;background:#c9ff3a;color:#0b0b0d;font:700 13px/1 "Space Grotesk",sans-serif;letter-spacing:.2em;opacity:0;pointer-events:none;transition:opacity .6s,transform .9s var(--ease);transform:translateY(12px)}
 #enter.on{opacity:1;pointer-events:auto;transform:none}
 #loader .ln{font:400 12px/1.7 "Space Grotesk","Noto Sans JP",sans-serif;color:#8a8f9c;max-width:34ch}
 
@@ -348,6 +348,7 @@ body.staged .nav{visibility:hidden}
 .ic{width:1em;height:1em;fill:currentColor;display:block;flex:none}
 .play .ic{width:22px;height:22px}.skip .ic{width:16px;height:16px}
 .navMix .ic,#myPlay .ic{width:12px;height:12px}
+#enter .ic{width:16px;height:16px}
 .bigmix .dot .ic{width:20px;height:20px;margin-left:2px}
 .play .ic path{transform:translateX(1px)}
 /* ---------- スマホ ---------- */
@@ -391,7 +392,7 @@ body.staged .nav{visibility:hidden}
   <div class="lm" id="lm"><span>3 WORLDS</span><br><span>OF <i>SOUND</i></span></div>
   <div class="lb">
     <div><div class="pct" id="pct">0</div><p class="ln">音が出ます。イヤホンかスピーカーでどうぞ。</p></div>
-    <button id="enter">ENTER ↗</button>
+    <button id="enter">ENTER<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h9.5V16M17.2 6.8 6.5 17.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
@@ -475,7 +476,7 @@ body.staged .nav{visibility:hidden}
   <h3>TECH</h3>
   <div class="stack"><span>three.js（WebGL）</span><span>GSAP + ScrollTrigger</span><span>Lenis</span><span>iTunes Search API</span><span>Wikipedia API</span><span>JSONP</span><span>HTML / CSS / JS</span></div>
   <h3>SHARE</h3>
-  <button class="pill" id="shareBtn" data-hover>このページを共有 ↗</button>
+  <button class="pill" id="shareBtn" data-hover>このページを共有 ↗︎</button>
   <details class="dev"><summary>FOR DEVELOPERS ／ 通信の様子 ＋</summary>
     <div class="legend" style="margin-top:12px"><span class="tag t1">iTunes</span>曲の検索（JSONP）<br><span class="tag t2">Wikipedia</span>解説（JSONP）<br><span class="tag t3">再生</span>試聴の再生</div>
     <div id="log"></div>
@@ -1021,7 +1022,7 @@ function select(t, fromQueue) {
   $("#dock").classList.add("show");
   let rows = '<tr><th>曲名</th><td>' + esc(t.trackName) + "</td></tr>";
   SHOW_ITEMS.forEach(function (it) { rows += "<tr><th>" + esc(it[0]) + "</th><td>" + esc(format(it[1], t)) + "</td></tr>"; });
-  rows += '<tr><th>聴く</th><td><a href="' + esc(t.trackViewUrl) + '" target="_blank" rel="noopener">Apple Music で開く ↗</a></td></tr>';
+  rows += '<tr><th>聴く</th><td><a href="' + esc(t.trackViewUrl) + '" target="_blank" rel="noopener">Apple Music で開く ↗︎</a></td></tr>';
   $("#info").innerHTML = rows;
   updateMixLabel();
   if (stageOn) stageShow(t);
@@ -1360,7 +1361,7 @@ async function loadWiki(name) {
     const page = pages.find(function (p) { return /バンド|ミュージシャン|ユニット|グループ|音楽|プロジェクト|アーティスト/.test(p.extract || ""); });
     if (!page) { box().innerHTML = "<small>WIKIPEDIA</small>解説が見つかりませんでした。"; log("Wikipedia", "t2", "「" + name + "」の記事が見つかりませんでした", false); return; }
     box().innerHTML = "<small>WIKIPEDIA ／ " + esc(page.title) + "</small>" + esc(page.extract) +
-      '<br><a href="https://ja.wikipedia.org/wiki/' + encodeURIComponent(page.title) + '" target="_blank" style="font-size:13px">Wikipediaで続きを読む ↗</a>';
+      '<br><a href="https://ja.wikipedia.org/wiki/' + encodeURIComponent(page.title) + '" target="_blank" style="font-size:13px">Wikipediaで続きを読む ↗︎</a>';
     log("Wikipedia", "t2", "「" + page.title + "」の解説を受信しました（JSONP）", true);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   } catch (e) {
