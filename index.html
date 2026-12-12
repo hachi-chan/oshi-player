@@ -75,7 +75,7 @@ main{position:relative;z-index:2}
 /* ---------- 世界（各アーティスト） ---------- */
 .nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,16px);font:500 12px/1 "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
 .nav>*{pointer-events:auto}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:40px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 55%,transparent);transition:background .4s,color .4s,border-color .4s}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:40px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent);transition:background .4s,color .4s,border-color .4s}
 .pill:hover{background:var(--ink);color:var(--bg)}
 .dots{display:flex;gap:8px}
 .dots button{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);transition:transform .6s var(--ease),background .4s}
@@ -240,6 +240,12 @@ details.dev summary::-webkit-details-marker{display:none}
 body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 .embed{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dockH,84px) + 30px + var(--sb));z-index:31;width:min(660px,calc(100vw - 32px));padding:10px;border-radius:18px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .embed iframe{display:block;width:100%;height:175px;border:0;border-radius:10px;overflow:hidden}
+.embed .ytw{display:none;width:100%;aspect-ratio:16/9;min-height:200px;border-radius:10px;overflow:hidden;background:#000}
+.embed .ytw iframe,.embed #ytbox{width:100%;height:100%}
+.embed.yt .ytw{display:block}.embed.yt>iframe,.embed.yt .pam{display:none}
+.embed .pyt{display:none}.embed.yt .pyt{display:block}
+.embed.yt{width:min(480px,calc(100vw - 20px))}
+@media (min-width:761px){body.staged .embed.yt{left:auto;right:max(4vw,18px);transform:none;bottom:auto;top:calc(80px + var(--st));width:400px}}
 .embed p{font-size:11px;line-height:1.6;color:var(--mute);margin-top:8px}
 /* ジャケットは切り抜かない（角を少し丸めるだけ） */
 .card:hover .art,.card.now .art{border-radius:12px}
@@ -247,6 +253,90 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 /* 上下の安全領域（iPhone の切り欠き） */
 .top{padding-top:calc(22px + var(--st))}
 .nav{padding-top:calc(18px + var(--st))}
+
+
+/* ---------- 目立つ MIX ボタン ---------- */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinb{to{--ang:360deg}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 60%,transparent)}70%,100%{box-shadow:0 0 0 18px transparent}}
+.bigmix{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:20px;padding:14px 28px 14px 14px;border-radius:60px;background:var(--bg);color:var(--ink);font:700 16px/1 "Space Grotesk",sans-serif;letter-spacing:.16em;text-align:left;isolation:isolate}
+.bigmix::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),#c9ff3a,#00f0ff,#ff2bd6,#ff5a1f,#00a651,#c9ff3a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 4s linear infinite;z-index:-1}
+.bigmix .dot{flex:none;width:52px;height:52px;border-radius:50%;background:var(--a);color:var(--bg);display:grid;place-items:center;font-size:18px;animation:pulse 1.8s infinite}
+.bigmix small{display:block;font:500 11px/1.5 "Noto Sans JP",sans-serif;letter-spacing:.02em;color:var(--mute);margin-top:6px;max-width:28ch}
+.navMix{background:var(--a)!important;color:var(--bg)!important;border-color:var(--a)!important;animation:pulse 1.8s infinite}
+.topr{display:flex;gap:8px}
+.myBtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:4px;border-radius:10px;background:var(--a);color:var(--bg);font:700 11px/1 "JetBrains Mono",monospace}
+.card .add{position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px/1 "Space Grotesk",sans-serif;opacity:0;transform:scale(.6);transition:opacity .4s,transform .6s var(--ease)}
+.card:hover .add{opacity:1;transform:none}
+.card .add:hover{background:var(--a)}
+@media (hover:none){.card .add{opacity:.95;transform:none}}
+.fly{position:fixed;width:80px;height:80px;border-radius:10px;z-index:95;pointer-events:none;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.play{position:relative}
+.play.loading::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--a);border-right-color:var(--a);animation:spin .8s linear infinite}
+
+/* ---------- MIX ステージ ---------- */
+#stage{position:fixed;inset:0;z-index:26;overflow:hidden;color:var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);transition:color .8s var(--ease),background .8s var(--ease)}
+body.staged main{opacity:0;transition:opacity .6s}
+body.staged .nav{visibility:hidden}
+.sbg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sblob{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.5;animation:float 16s ease-in-out infinite alternate}
+.b1{left:-20vmax;top:-25vmax;background:radial-gradient(circle,var(--a) 0%,transparent 60%)}
+.b2{right:-25vmax;bottom:-30vmax;background:radial-gradient(circle,var(--b) 0%,transparent 60%);animation-duration:19s}
+.b3{left:20vw;top:30vh;width:45vmax;height:45vmax;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 35%,transparent) 0%,transparent 60%);opacity:.25;animation-duration:23s}
+@keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.12)}100%{transform:translate(-6vw,10vh) scale(.95)}}
+.srun{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:0;white-space:nowrap;font:400 clamp(90px,19vw,320px)/1 "Archivo Black",sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
+.srun span{display:inline-block;padding-right:.3em}
+#swipe{position:absolute;inset:0;z-index:1;clip-path:circle(0% at 50% 50%);pointer-events:none}
+.stop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(18px + var(--st)) max(4vw,16px);font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.16em}
+.stop .brand i{color:var(--a)}
+.stop .sr{display:flex;gap:8px}
+.scenter{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:2;perspective:1200px}
+#sinner{position:relative;transform-style:preserve-3d}
+.scard{position:relative;width:min(40vmin,460px);aspect-ratio:1;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 50px 120px -30px color-mix(in srgb,var(--a) 70%,transparent),0 30px 60px -30px rgba(0,0,0,.7)}
+.scard.old{position:absolute;inset:0;z-index:-1}
+.scard img{width:100%;height:100%;object-fit:cover;display:block}
+.sinfo{position:absolute;z-index:2;left:max(4vw,18px);bottom:calc(var(--dockH,84px) + 46px + var(--sb));max-width:min(48vw,760px)}
+#stitle{font:700 clamp(36px,5.6vw,96px)/.95 var(--disp);letter-spacing:-.04em;overflow:hidden;padding-bottom:.08em}
+#stitle .lt{display:inline-block}#stitle .sp{display:inline-block;width:.25em}
+#sartist{font:500 12px/1.6 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute);margin-top:12px}
+.sbarw{height:3px;margin-top:16px;max-width:360px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+#sbar{display:block;height:100%;width:0;background:var(--a)}
+.sctl{display:flex;gap:10px;align-items:center;margin-top:18px}
+#stageAdd i{font-style:normal;color:var(--a);font-weight:700}
+.squeue{position:absolute;z-index:2;right:max(4vw,18px);bottom:calc(var(--dockH,84px) + 46px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.squeue small{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--mute)}
+#squeue{display:flex;gap:8px}
+#squeue img{width:58px;height:58px;border-radius:8px;object-fit:cover;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+#sidx{color:var(--mute)}
+@media (max-width:760px){
+  .scenter{top:calc(var(--st) + 30%)}
+  .scard{width:min(52vw,34vh)}
+  .sinfo{right:18px;max-width:none;bottom:calc(var(--dockH,84px) + 96px + var(--sb))}
+  .sbarw{display:none}
+  .sctl{margin-top:12px}.sctl .skip{display:none}
+  #stitle{font-size:clamp(28px,9vw,44px)}
+  .squeue{left:18px;right:auto;align-items:flex-start;bottom:calc(var(--dockH,84px) + 26px + var(--sb))}
+  #squeue img{width:44px;height:44px}
+  .stop #sidx{display:none}
+  .srun{font-size:34vw}
+  .navr{gap:6px}.navr .pill{padding:10px 11px;font-size:11px}.dots{gap:6px}.dots button{width:10px;height:10px}
+  .navMix{letter-spacing:.06em}
+}
+/* ---------- MY MIX パネル ---------- */
+.mypanel{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(420px,100vw);padding:calc(22px + var(--st)) 22px calc(30px + var(--sb));overflow-y:auto;background:color-mix(in srgb,var(--bg) 94%,#000);color:var(--ink);border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transform:translateX(102%);transition:transform 1s var(--ease)}
+.mypanel.open{transform:none}
+.myhead{display:flex;justify-content:space-between;align-items:center}
+.myhead h3{font:700 28px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.mynote{font-size:12px;line-height:1.8;color:var(--mute);margin:12px 0 16px}
+#myList{list-style:none;display:flex;flex-direction:column;gap:8px}
+#myList li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#myList li.empty{display:block;padding:16px;font-size:13px;color:var(--mute)}
+#myList img{width:44px;height:44px;border-radius:6px;object-fit:cover}
+#myList b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#myList small{font:500 10px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
+#myList button{width:32px;height:32px;border-radius:50%}
+.mybtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mybtns .on{background:var(--a);color:var(--bg);border-color:var(--a)}
 
 /* ---------- スマホ ---------- */
 #world,#hub{overflow-x:clip}
@@ -262,7 +352,6 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
   .tracks{padding-bottom:calc(200px + var(--sb))}
   footer.cr{padding-bottom:calc(190px + var(--sb))}
   .pill{padding:10px 14px}
-  .navMix{display:none}
   .hero{padding:100px 18px 12svh}
   .heroSub p{font-size:14px}
   .story{padding:10svh 18px}
@@ -296,8 +385,8 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 
 <!-- ===================== 入口 ===================== -->
 <main id="hub">
-  <div class="top"><span class="brand">OSHI<i>/</i>PLAYER</span><span id="sign">FAN-MADE MUSIC PLAYER</span><button class="pill mag" id="openAbout0" data-hover>ABOUT</button></div>
-  <div class="lead"><h1>3組の推しを、<br><em>3つの世界</em>で聴く。</h1><div><p>光の粒、溶ける色、走る文字。それぞれの音に合わせて、見た目も動きも作り分けた試聴プレーヤーです。扉を選ぶか、PLAY MIX で推し曲（PICKS）から続けて聴いてください。</p><button class="pill mixBtn" data-hover style="margin-top:14px">▶ PLAY MIX</button></div></div>
+  <div class="top"><span class="brand">OSHI<i>/</i>PLAYER</span><span id="sign">FAN-MADE MUSIC PLAYER</span><span class="topr"><button class="pill myBtn" data-hover>MY MIX <b class="myCount">0</b></button><button class="pill mag" id="openAbout0" data-hover>ABOUT</button></span></div>
+  <div class="lead"><h1>3組の推しを、<br><em>3つの世界</em>で聴く。</h1><div><p>光の粒、溶ける色、走る文字。それぞれの音に合わせて、見た目も動きも作り分けた試聴プレーヤーです。扉を選ぶか、PLAY MIX で推し曲（PICKS）から続けて聴いてください。</p><button class="mixBtn bigmix" data-hover><span class="dot">▶</span><span>PLAY MIX<small>3組の全曲から40曲をシャッフル。曲ごとに世界の色が変わる</small></span></button></div></div>
   <div class="doors" id="doors"></div>
   <div class="hubfoot"><span>非公式のファンメイド作品です。試聴は各30秒（Apple Music のプレビュー）。</span><span id="clock"></span></div>
 </main>
@@ -306,7 +395,7 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 <main id="world" hidden>
   <nav class="nav">
     <button class="pill mag" id="toIndex" data-hover>← INDEX</button>
-    <div class="navr"><button class="pill mag mixBtn navMix" data-hover>▶ MIX</button><div class="dots" id="dots"></div><button class="pill mag" id="openLog" data-hover>ABOUT</button></div>
+    <div class="navr"><button class="pill mag mixBtn navMix" data-hover>▶ MIX</button><button class="pill myBtn navMy" data-hover>MY <b class="myCount">0</b></button><div class="dots" id="dots"></div><button class="pill mag" id="openLog" data-hover>ABOUT</button></div>
   </nav>
   <section class="hero" id="hero">
     <div class="marq m1" id="m1" style="top:10vh"></div>
@@ -323,7 +412,7 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
     <div class="th"><h2>TRACKS</h2><span id="status">読み込み中…</span></div>
     <div class="grid" id="grid"></div>
   </section>
-  <button class="next" id="next" data-hover><div class="lab">NEXT WORLD →</div><div class="run" id="nextRun"></div></button>
+  <button class="next" id="next" data-hover><div class="lab" id="nextLab">NEXT WORLD →</div><div class="run" id="nextRun"></div></button>
   <footer class="cr">楽曲データ・ジャケット画像・試聴：Apple Music（iTunes Search API）／ 解説：Wikipedia（CC BY-SA 4.0）<br>非公式のファンメイド作品です。各アーティスト・レーベルとは関係ありません。公式ロゴや公式写真は使っていません。</footer>
 </main>
 
@@ -333,9 +422,27 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
   <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
   <div class="ctr"><button class="mode" id="modeBtn" data-hover title="30秒プレビュー／フル再生の切り替え">30s</button><button class="skip" id="prevBtn" aria-label="前の曲" data-hover>⏮</button><button class="play mag" id="playBtn" disabled data-hover aria-label="再生">▶</button><button class="skip" id="nextBtn" aria-label="次の曲" data-hover>⏭</button></div>
 </div>
+<section id="stage" hidden aria-label="MIX">
+  <div class="sbg"><i class="sblob b1"></i><i class="sblob b2"></i><i class="sblob b3"></i></div>
+  <div class="srun" id="srun"></div>
+  <div id="swipe"></div>
+  <header class="stop"><span class="brand">OSHI<i>/</i>MIX</span><span id="sidx"></span><span class="sr"><button class="pill myBtn" data-hover>MY MIX <b class="myCount">0</b></button><button class="pill" id="stageClose" data-hover>CLOSE ✕</button></span></header>
+  <div class="scenter"><div id="spulse"><div id="sinner"><div class="scard" id="scard"><img id="simg" alt=""></div></div></div></div>
+  <div class="sinfo"><h2 id="stitle"></h2><p id="sartist"></p><div class="sbarw"><i id="sbar"></i></div>
+    <div class="sctl"><button class="skip" id="stagePrev" aria-label="前の曲" data-hover>⏮</button><button class="pill" id="stageAdd" data-hover><i>＋</i> MY MIX に追加</button><button class="skip" id="stageNext" aria-label="次の曲" data-hover>⏭</button></div></div>
+  <div class="squeue"><small>UP NEXT</small><div id="squeue"></div></div>
+</section>
+<aside class="mypanel" id="myPanel">
+  <div class="myhead"><h3>MY MIX</h3><button class="pill" id="myClose" data-hover>CLOSE ✕</button></div>
+  <p class="mynote">ジャケットの「＋」で曲を集めて、自分だけの MIX を作れます（無料・登録なし。このブラウザに保存）。</p>
+  <ul id="myList"></ul>
+  <div class="mybtns"><button class="pill on" id="myPlay" data-hover>▶ 順番に再生</button><button class="pill" id="myShuffle" data-hover>シャッフル</button><button class="pill" id="myShare" data-hover>共有リンクをコピー</button><button class="pill" id="myClear" data-hover>全部消す</button></div>
+</aside>
 <div class="embed" id="embed" hidden>
+  <div class="ytw"><div id="ytbox"></div></div>
   <iframe title="Apple Music" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
-  <p>フル再生は Apple Music の公式プレーヤーです。Apple Music に登録してサインインしている人は全曲、それ以外の人はプレビューが流れます。</p>
+  <p class="pam">フル再生は Apple Music の公式プレーヤーです。Apple Music に登録してサインインしている人は全曲、それ以外の人はプレビューが流れます。</p>
+  <p class="pyt">YouTube の公式動画でフル再生中。終わると次の曲へ進みます。</p>
 </div>
 <audio id="audio" playsinline></audio>
 
@@ -377,7 +484,7 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 // =========================================================
 const ARTISTS = [
   { id: "mp", name: "millennium parade", query: "millennium parade", match: /millennium\s*parade/i, wiki: "millennium parade",
-    artistIds: [1463024709, 1742550757], picks: [1744272726],
+    artistIds: [1463024709, 1742550757], picks: [1744272726, 1742557753],
     no: "01", tag: "NIGHT PARADE ／ 光の粒", jp: "暗闇を、光の粒が列になって流れていく。",
     lines: ["夜の街を、百鬼夜行が通り過ぎる。", "その行列は、光の粒でできている。", "指でなぞると、粒が道をあける。"],
     theme: { bg: "#05060a", ink: "#eaf6ff", a: "#00f0ff", b: "#ff2bd6", mute: "#7d8aa5" }, gl: 1 },
@@ -409,9 +516,19 @@ const SHOW_ITEMS = [
 const AUTO_PLAY = true;
 const PREVIEW_SECONDS = 30;
 const AUTO_NEXT = true;
-const MIX_PER_ARTIST = 6;   // MIX に入れる曲の数（1組あたり。PICKS のあとに続く）
-// MIX の最初に流す「推し曲」（PICKS）の順番：GOLDENWEEK → 革命前夜 → 2MORO → あびばのんのん → FLASH!!! → 預言者 → 三文小説（ALBUM ver.）
-const MIX_PICKS = [1744272726, 1238710644, 1716523671, 1578685070, 1537923239, 1734844515, 1716523822];
+// フル再生に使う YouTube の公式動画（公式チャンネル・トピックのみ。oEmbed で存在と埋め込み可を確認済み 2026/12/12）
+const YT_LIST = [
+  ["mp", "kizao", "8BQSjP8DWfI"], ["mp", "lost and found", "nO2BuaA74Kg"], ["mp", "veil", "5lqLU6OoSNA"], ["mp", "fly with me", "PvK-bLWgK0w"],
+  ["mp", "m4d luv", "YLIO71qnc-k"], ["mp", "blue", "_KDpmrCvj34"], ["tp", "革命前夜", "219q3PhaYuE"], ["tp", "magic", "Jvz1B3im0Q8"],
+  ["tp", "ふぉ", "ICs3wEegMgw"], ["kg", "三文小説", "Y8HeOA95UzQ"], ["kg", "aizo", "Xr032EhUDPw"], ["kg", "so bad", "d4st4aEjQ28"], ["kg", "tokyo rendez-vous", "HUb7RlADV14"]
+];
+function ytOf(t) {
+  const k = String(t.trackName || "").toLowerCase().replace(/\s*[\(（].*?[\)）]/g, "").replace(/\s*feat\..*$/, "").trim();
+  const hit = YT_LIST.find(function (y) { return y[0] === t._aid && y[1] === k; });
+  return hit ? hit[2] : null;
+}
+const MIX_TOTAL = 40;      // MIX の曲数。アーティストごとの曲数の平方根で割り振り、順番はランダム（同じアーティストが続かないように）
+const HUB_THEME = { bg: "#0b0b0d", ink: "#f2f2f2", a: "#c9ff3a", b: "#ffffff", mute: "#8a8f9c" };
 
 // ---------- ここから下は、アプリの仕組みです ----------
 const $ = function (s) { return document.querySelector(s); };
@@ -476,7 +593,7 @@ const GL = (function () {
       "precision highp float;uniform float uT,uOp;uniform vec2 uRes,uMouse;uniform vec3 uC1,uC2,uC3,uBg;",
       "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
       "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}",
-      "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}",
+      "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}",
       "void main(){vec2 uv=gl_FragCoord.xy/uRes;vec2 p=uv*vec2(uRes.x/uRes.y,1.)*1.7;float t=uT*.06;",
       "vec2 m=uMouse*.5+.5;vec2 dm=uv-m;float md=smoothstep(.45,0.,length(dm*vec2(uRes.x/uRes.y,1.)));",
       "vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));",
@@ -523,11 +640,14 @@ const GL = (function () {
   });
   const pts = new THREE.Points(geo, pmat); pts.renderOrder = 1; pts.frustumCulled = false; scene.add(pts);
 
+  let curPR = PR;
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    U.uRes.value.set(w * PR, h * PR); U.uAspect.value = w / h;
+    U.uRes.value.set(w * curPR, h * curPR); U.uAspect.value = w / h;
   }
+  // 流体は画面全体を毎コマ計算するので重い。流体の世界だけ解像度を半分にして、なめらかさを優先する
+  function setPR(p) { if (p === curPR) return; curPR = p; renderer.setPixelRatio(p); resize(); }
   addEventListener("resize", resize); resize();
   const target = new THREE.Vector2();
   addEventListener("pointermove", function (e) { target.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); });
@@ -543,6 +663,7 @@ const GL = (function () {
 
   // 世界ごとの見え方。数字はすべて gsap で「ゆっくり止まる」ように変える
   function set(mode, th) {
+    setPR(mode === 2 ? Math.min(PR, 1) * 0.5 : PR);
     const to = function (obj, v, d) { if (HAS_GSAP) gsap.to(obj, Object.assign({ duration: d || 1.6, ease: "expo.out" }, v)); else Object.assign(obj, v); };
     const col = function (u, c) { const v = hex(c); to(u.value, { r: v[0], g: v[1], b: v[2] }, 1.4); };
     if (mode === 0) { // 入口：うすい粒
@@ -577,7 +698,7 @@ function buildHub() {
   document.querySelectorAll(".door").forEach(function (d) {
     d.addEventListener("click", function (e) { go(d.dataset.id, e.clientX, e.clientY); });
   });
-  applyTheme({ bg: "#0b0b0d", ink: "#f2f2f2", a: "#c9ff3a", b: "#ffffff", mute: "#8a8f9c" });
+  applyTheme(HUB_THEME);
 }
 function introHub() {
   if (!HAS_GSAP || REDUCE) return;
@@ -627,7 +748,7 @@ function showHub() {
   killTriggers();
   $("#world").hidden = true; $("#hub").hidden = false; document.body.classList.add("lock");
   delete document.body.dataset.world;
-  applyTheme({ bg: "#0b0b0d", ink: "#f2f2f2", a: "#c9ff3a", b: "#ffffff", mute: "#8a8f9c" });
+  applyTheme(HUB_THEME);
   GL.set(0);
 }
 
@@ -659,6 +780,7 @@ function showWorld(a) {
   document.querySelectorAll("#dots button").forEach(function (b) { b.onclick = function (e) { if (b.dataset.id !== a.id) go(b.dataset.id, e.clientX, e.clientY); }; });
   const nx = ARTISTS[(ARTISTS.indexOf(a) + 1) % ARTISTS.length];
   $("#nextRun").innerHTML = ("<span>" + esc(nx.name) + " →</span>").repeat(4);
+  $("#nextLab").textContent = "NEXT WORLD → " + nx.name + " へ移動";
   $("#nextRun").style.fontFamily = fontOf(nx.id);
   $("#next").onclick = function (e) { go(nx.id, e.clientX, e.clientY); };
   $("#grid").innerHTML = ""; $("#status").textContent = "LOADING…";
@@ -696,6 +818,9 @@ function setupScroll(a) {
     });
     ScrollTrigger.refresh();
   }, 50);
+  // NEXT WORLD の帯は、つねに左へ流れ続ける
+  const nr = gsap.to("#nextRun span", { xPercent: -100, duration: 16, ease: "none", repeat: -1 });
+  triggers.push({ kill: function () { nr.kill(); } });
   // King Gnu：文字の帯が走り、スクロールの速さで傾く（Kinetic Typography）
   if (a.id === "kg") {
     const m1 = gsap.to("#m1 span", { xPercent: -100, duration: 18, ease: "none", repeat: -1 });
@@ -799,10 +924,11 @@ function showGrid() {
     const b = document.createElement("button");
     b.className = "card";
     b.innerHTML = '<div class="art"><span class="idx">' + String(i + 1).padStart(2, "0") + '</span><img src="' + esc(bigArt(t.artworkUrl100)) + '" alt="" loading="lazy">' +
-                  (t.previewUrl ? "" : '<span class="nopv">試聴なし</span>') + (t._pick ? '<span class="pk">★ PICK</span>' : "") + "</div>" +
+                  (t.previewUrl ? "" : '<span class="nopv">試聴なし</span>') + (t._pick ? '<span class="pk">★ PICK</span>' : "") + (t.previewUrl ? '<span class="add" role="button" aria-label="MY MIX に追加">＋</span>' : "") + "</div>" +
                   '<div class="n">' + esc(t.trackName) + '</div><div class="s">' + esc(t.collectionName || "") + "</div>";
     b._t = t;
     b.onclick = function () { select(t); };
+    const ad = b.querySelector(".add"); if (ad) ad.addEventListener("click", function (e) { e.stopPropagation(); addToMy(t, ad); });
     // ばねで傾くジャケット
     b.addEventListener("pointermove", function (e) {
       const r = b.querySelector(".art").getBoundingClientRect();
@@ -828,102 +954,201 @@ function format(key, t) {
 }
 
 // ---------- 曲を選んだとき ----------
-const audio = $("#audio"), playBtn = $("#playBtn");
+// 試聴は2つの audio を交互に使い、曲が変わるときにクロスフェード（前の曲はテープが止まるように減速しながら消える）
+const AUD = [$("#audio"), new Audio()];
+AUD[1].setAttribute("playsinline", ""); AUD[1].preload = "auto";
+let ci = 0;
+function cur() { return AUD[ci]; }
+const playBtn = $("#playBtn");
 let nowTrack = null;
-let queue = null;                 // MIX 再生中の曲の並び（null なら、いま見ている世界の曲）
+let queue = null;                 // MIX／MY MIX の曲の並び（null なら、いま見ている世界の曲）
+let queueName = "";               // "MIX" か "MY MIX"
 let fullMode = false;             // true なら Apple Music の埋め込みプレーヤーでフル再生
 try { fullMode = localStorage.getItem("oshi-full") === "1"; } catch (e) {}
 function playable() { return queue || tracks.filter(function (t) { return t.previewUrl; }); }
 function embedUrl(t) { return "https://embed.music.apple.com/jp/album/" + t.collectionId + "?i=" + t.trackId; }
+function artistOf(t) { return ARTISTS.find(function (v) { return v.id === t._aid; }) || ARTISTS[0]; }
 function markCard(t) {
   document.querySelectorAll(".card").forEach(function (x) { x.classList.toggle("now", x._t === t); });
 }
+function setLoading(on) { playBtn.classList.toggle("loading", on); }
+function playSrc(t) {
+  const old = cur(), nx = AUD[1 - ci];
+  if (nx.getAttribute("src") !== t.previewUrl) nx.src = t.previewUrl;
+  nx.currentTime = 0; nx.volume = 0; nx.playbackRate = 1;
+  setLoading(true);
+  ci = 1 - ci;
+  const fadeIn = function () {
+    setLoading(false);
+    if (HAS_GSAP) gsap.to(nx, { volume: 1, duration: old.paused ? 0.4 : 1.2, ease: "power2.out" }); else nx.volume = 1;
+    log("再生", "t3", "「" + t.trackName + "」の試聴を再生します", true);
+  };
+  if (!old.paused) {
+    old.preservesPitch = false; old.webkitPreservesPitch = false; old.mozPreservesPitch = false;
+    if (HAS_GSAP) gsap.to(old, { volume: 0, playbackRate: 0.55, duration: 0.9, ease: "power2.in", onComplete: function () { old.pause(); old.playbackRate = 1; } });
+    else old.pause();
+  }
+  nx.play().then(fadeIn).catch(function () { setLoading(false); log("再生", "t3", "自動再生できませんでした。▶を押してください", false); });
+  preloadNext();
+}
+// 次の曲を、空いている方の audio で先に読み込んでおく（すぐ流れるように）
+function preloadNext() {
+  if (!queue || !nowTrack) return;
+  const i = queue.indexOf(nowTrack), n = queue[(i + 1) % queue.length];
+  if (n && n.previewUrl) { const spare = AUD[1 - ci]; if (spare.paused && spare.getAttribute("src") !== n.previewUrl) { spare.src = n.previewUrl; spare.load(); } }
+}
 function select(t, fromQueue) {
-  audio.pause();
   if (!fromQueue) setQueue(null);
   nowTrack = t;
   markCard(t);
   $("#nowImg").src = bigArt(t.artworkUrl100);
-  const an = (ARTISTS.find(function (v) { return v.id === t._aid; }) || {}).name || t.artistName;
-  $("#nowTitle").textContent = t.trackName; $("#nowArtist").textContent = an + "  ／  " + (t.collectionName || "");
+  $("#nowTitle").textContent = t.trackName; $("#nowArtist").textContent = artistOf(t).name + "  ／  " + (t.collectionName || "");
   $("#dock").classList.add("show");
   let rows = '<tr><th>曲名</th><td>' + esc(t.trackName) + "</td></tr>";
   SHOW_ITEMS.forEach(function (it) { rows += "<tr><th>" + esc(it[0]) + "</th><td>" + esc(format(it[1], t)) + "</td></tr>"; });
   rows += '<tr><th>聴く</th><td><a href="' + esc(t.trackViewUrl) + '" target="_blank" rel="noopener">Apple Music で開く ↗</a></td></tr>';
   $("#info").innerHTML = rows;
   updateMixLabel();
-  if (fullMode) { showEmbed(t); return; }
+  if (stageOn) stageShow(t);
+  if (fullMode && (ytOf(t) || !queue)) { cur().pause(); showEmbed(t); return; }
   hideEmbed();
   if (!t.previewUrl) {
-    audio.removeAttribute("src"); playBtn.disabled = true; playBtn.textContent = "—";
+    cur().pause(); playBtn.disabled = true; playBtn.textContent = "—";
     log("再生", "t3", "「" + t.trackName + "」には試聴がありません", false); return;
   }
-  audio.src = t.previewUrl; playBtn.disabled = false; playBtn.textContent = "▶";
-  if (AUTO_PLAY) audio.play().then(function () { log("再生", "t3", "「" + t.trackName + "」の試聴を再生します", true); })
-                         .catch(function () { log("再生", "t3", "自動再生できませんでした。▶を押してください", false); });
+  playBtn.disabled = false;
+  if (AUTO_PLAY) playSrc(t);
 }
 function step(dir) {
   const list = playable(); if (!list.length) return;
   let i = list.indexOf(nowTrack);
   i = i < 0 ? 0 : (i + dir + list.length) % list.length;
-  const t = list[i];
-  select(t, !!queue);
-  // MIX 中は、曲のアーティストの世界へ自動で移動する
-  if (queue && (!current || current.id !== t._aid)) go(t._aid);
+  select(list[i], !!queue);
 }
 // ---------- フル再生（Apple Music の公式埋め込み） ----------
 function showEmbed(t) {
-  const box = $("#embed");
+  const box = $("#embed"), yid = ytOf(t);
+  box.hidden = false;
+  if (yid) {   // YouTube の公式動画でフル再生（終わったら次の曲へ自動で進む）
+    box.classList.add("yt"); box.querySelector("iframe").removeAttribute("src");
+    ytPlay(yid);
+    playBtn.disabled = false;
+    log("再生", "t3", "「" + t.trackName + "」を YouTube の公式動画でフル再生します", true);
+    return;
+  }
+  box.classList.remove("yt"); ytStop();
   if (!t.trackId || !t.collectionId) { box.hidden = true; return; }
   box.querySelector("iframe").src = embedUrl(t);
-  box.hidden = false;
   playBtn.disabled = true; playBtn.textContent = "♪";
   log("再生", "t3", "「" + t.trackName + "」を Apple Music の埋め込みで開きました", true);
 }
-function hideEmbed() { const box = $("#embed"); box.hidden = true; box.querySelector("iframe").removeAttribute("src"); }
+function hideEmbed() { const box = $("#embed"); ytStop(); if (box.hidden) return; box.hidden = true; box.querySelector("iframe").removeAttribute("src"); }
+// ---------- YouTube IFrame Player（公式の埋め込みプレーヤー） ----------
+let yt = null, ytReady = false, ytWant = null, ytTimer = null;
+function ytLoad() {
+  if (window.YT && window.YT.Player) return;
+  if (document.querySelector("script[data-yt]")) return;
+  const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.dataset.yt = "1"; document.head.appendChild(sc);
+}
+window.onYouTubeIframeAPIReady = function () {
+  yt = new YT.Player("ytbox", { width: "100%", height: "100%", playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: function () { ytReady = true; if (ytWant) yt.loadVideoById(ytWant); },
+      onStateChange: function (e) {
+        if (e.data === 1) { playBtn.textContent = "❚❚"; document.body.classList.add("playing"); $("#eq").classList.add("on"); }
+        if (e.data === 2) { playBtn.textContent = "▶"; document.body.classList.remove("playing"); $("#eq").classList.remove("on"); }
+        if (e.data === 0 && AUTO_NEXT) step(1);
+      } } });
+};
+function ytPlay(id) {
+  ytWant = id; ytLoad();
+  if (ytReady) yt.loadVideoById(id);
+  clearInterval(ytTimer);
+  ytTimer = setInterval(function () {
+    if (!ytReady || !yt.getDuration) return;
+    const d = yt.getDuration() || 1, r = Math.min(1, yt.getCurrentTime() / d);
+    $("#progress").style.width = r * 100 + "%"; $("#sbar").style.width = r * 100 + "%";
+  }, 500);
+}
+function ytStop() { ytWant = null; clearInterval(ytTimer); if (ytReady && yt.stopVideo) yt.stopVideo(); }
+function ytActive() { return fullMode && nowTrack && ytOf(nowTrack) && ytReady; }
 function setFull(on) {
   fullMode = on; try { localStorage.setItem("oshi-full", on ? "1" : "0"); } catch (e) {}
   $("#modeBtn").textContent = on ? "FULL" : "30s";
   $("#modeBtn").classList.toggle("on", on);
-  if (on && queue) setQueue(null);
-  if (nowTrack) select(nowTrack);
-  toast(on ? "フル再生：Apple Music の公式プレーヤーで再生します" : "30秒プレビューで、曲を続けて再生します");
+  if (nowTrack && !queue) select(nowTrack);
+  toast(on ? "FULL：YouTube の公式動画がある曲は全編、ほかは Apple Music の公式プレーヤーで再生します" : "30秒プレビューで、曲を続けて再生します");
 }
 $("#modeBtn").addEventListener("click", function () { setFull(!fullMode); });
-// ---------- MIX（3組の曲を交互に、続けて流す） ----------
-function setQueue(q) { queue = q; document.body.classList.toggle("mixing", !!q); updateMixLabel(); }
+
+// =========================================================
+//  MIX：全アーティストの曲を、曲数に合わせてバランスよく割り振り、ランダムに並べる
+// =========================================================
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function buildMix(lists) {
+  const pools = lists.map(function (l) { return l.filter(function (t) { return t.previewUrl; }); });
+  const total = Math.min(MIX_TOTAL, pools.reduce(function (s, p) { return s + p.length; }, 0));
+  // 曲数の平方根で重みをつける：曲が多いアーティストに偏りすぎず、少ないアーティストも埋もれない
+  const w = pools.map(function (p) { return Math.sqrt(p.length); }), ws = w.reduce(function (a, b) { return a + b; }, 0);
+  const n = pools.map(function (p, i) { return Math.min(p.length, Math.max(3, Math.round(total * w[i] / ws))); });
+  const picked = pools.map(function (p, i) {
+    const must = p.filter(function (t) { return t._pick; });
+    const top = shuffle(p.filter(function (t) { return !t._pick; }).slice(0, Math.max(n[i] * 2, 12)));   // 人気の上位からランダムに
+    return shuffle(must.concat(top).slice(0, n[i]));
+  });
+  // 同じアーティストが続かないように、残りの割合が大きいアーティストから順に取り出す（少しだけランダム）
+  const out = [], left = picked.map(function (p) { return p.slice(); }); let last = -1;
+  while (left.some(function (p) { return p.length; })) {
+    let best = -1, score = -1;
+    left.forEach(function (p, i) {
+      if (!p.length) return;
+      const s = p.length / picked[i].length + Math.random() * 0.35 - (i === last ? 1 : 0);
+      if (s > score) { score = s; best = i; }
+    });
+    out.push(left[best].shift()); last = best;
+  }
+  return out;
+}
+function setQueue(q, name) { queue = q; queueName = q ? (name || "MIX") : ""; document.body.classList.toggle("mixing", !!q); updateMixLabel(); }
 function updateMixLabel() {
   const el = $("#mixLabel");
   if (!queue || !nowTrack) { el.textContent = ""; return; }
-  el.textContent = "MIX " + (queue.indexOf(nowTrack) + 1) + " / " + queue.length;
+  el.textContent = queueName + " " + (queue.indexOf(nowTrack) + 1) + " / " + queue.length;
 }
-async function startMix(e) {
-  if (fullMode) setFull(false);
-  toast("MIX を準備しています…");
+async function startMix(e, list, name) {
   try {
-    const lists = await Promise.all(ARTISTS.map(fetchTracks));
-    const all = [].concat.apply([], lists);
-    const q = MIX_PICKS.map(function (id) { return all.find(function (t) { return t.trackId === id && t.previewUrl; }); }).filter(Boolean);
-    for (let i = 0; i < MIX_PER_ARTIST; i++) lists.forEach(function (l) { const p = l.filter(function (t) { return t.previewUrl && !t._pick; }); if (p[i]) q.push(p[i]); });
+    let q;
+    if (list) q = list;
+    else if (fullMode) {   // フル再生の MIX は、YouTube の公式動画がある曲だけで組む
+      const all = [].concat.apply([], await Promise.all(ARTISTS.map(fetchTracks)));
+      const seen = {}; q = shuffle(all.filter(function (t) { const y = ytOf(t); if (!y || seen[y]) return false; seen[y] = 1; return true; }));
+    } else q = buildMix(await Promise.all(ARTISTS.map(fetchTracks)));
     if (!q.length) { toast("曲を読み込めませんでした"); return; }
-    setQueue(q);
+    setQueue(q, name || "MIX");
+    openStage(e);
     select(q[0], true);
-    if (!current || current.id !== q[0]._aid) go(q[0]._aid, e && e.clientX, e && e.clientY);
   } catch (err) { toast("曲を読み込めませんでした"); }
 }
-document.querySelectorAll(".mixBtn").forEach(function (b) { b.addEventListener("click", startMix); });
-playBtn.addEventListener("click", function () { if (audio.paused) audio.play(); else audio.pause(); });
+document.querySelectorAll(".mixBtn").forEach(function (b) { b.addEventListener("click", function (e) { startMix(e); }); });
+playBtn.addEventListener("click", function () {
+  if (ytActive()) { if (yt.getPlayerState() === 1) yt.pauseVideo(); else yt.playVideo(); return; }
+  if (cur().paused) cur().play(); else cur().pause();
+});
 // プレーヤーの高さに合わせて、フル再生パネルの位置を決める
 const dockRO = new ResizeObserver(function () { document.documentElement.style.setProperty("--dockH", $("#dock").offsetHeight + "px"); });
 dockRO.observe($("#dock"));
 $("#prevBtn").addEventListener("click", function () { step(-1); });
 $("#nextBtn").addEventListener("click", function () { step(1); });
-audio.addEventListener("play", function () { playBtn.textContent = "❚❚"; $("#disc").classList.add("spin"); $("#eq").classList.add("on"); });
-audio.addEventListener("pause", function () { playBtn.textContent = "▶"; $("#disc").classList.remove("spin"); $("#eq").classList.remove("on"); });
-audio.addEventListener("ended", function () { audio.dispatchEvent(new Event("pause")); if (AUTO_NEXT) step(1); });
-audio.addEventListener("timeupdate", function () {
-  const total = audio.duration && isFinite(audio.duration) ? audio.duration : PREVIEW_SECONDS;
-  $("#progress").style.width = Math.min(100, audio.currentTime / total * 100) + "%";
+AUD.forEach(function (m) {
+  m.addEventListener("play", function () { if (m !== cur()) return; playBtn.textContent = "❚❚"; $("#disc").classList.add("spin"); $("#eq").classList.add("on"); document.body.classList.add("playing"); });
+  m.addEventListener("pause", function () { if (m !== cur()) return; playBtn.textContent = "▶"; $("#disc").classList.remove("spin"); $("#eq").classList.remove("on"); document.body.classList.remove("playing"); });
+  m.addEventListener("ended", function () { if (m !== cur()) return; m.dispatchEvent(new Event("pause")); if (AUTO_NEXT) step(1); });
+  m.addEventListener("timeupdate", function () {
+    if (m !== cur()) return;
+    const total = m.duration && isFinite(m.duration) ? m.duration : PREVIEW_SECONDS;
+    const r = Math.min(1, m.currentTime / total);
+    $("#progress").style.width = r * 100 + "%"; $("#sbar").style.width = r * 100 + "%";
+  });
 });
 // キーボード：スペースで再生／停止、← → で前後の曲
 addEventListener("keydown", function (e) {
@@ -931,7 +1156,182 @@ addEventListener("keydown", function (e) {
   if (e.code === "Space") { e.preventDefault(); playBtn.click(); }
   if (e.code === "ArrowRight") step(1);
   if (e.code === "ArrowLeft") step(-1);
+  if (e.code === "Escape" && stageOn) closeStage();
 });
+
+// =========================================================
+//  ジャケットから色を作る（プロの配色ルールで整える）
+//   bg   … 主な色の色相で、とても暗く（彩度は控えめ）。ジャケットが白っぽいときは明るい紙色
+//   a    … いちばん鮮やかな色。彩度 70% 以上・明るさ 55〜62% にそろえる
+//   b    … a から色相が 40° 以上離れた2番目の色。なければ a の分裂補色（+150°）
+//   ink  … 背景とのコントラストが 4.5 以上になる白か黒（背景の色相を少し混ぜる）
+// =========================================================
+const palCache = {};
+function hsl2hex(h, s, l) {
+  h = ((h % 360) + 360) % 360; const k = function (n) { return (n + h / 30) % 12; }, a = s * Math.min(l, 1 - l);
+  const f = function (n) { return Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, "0"); };
+  return "#" + f(0) + f(8) + f(4);
+}
+function rgb2hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return [h, s, l];
+}
+function paletteOf(t) {
+  if (palCache[t.trackId]) return Promise.resolve(palCache[t.trackId]);
+  return new Promise(function (res) {
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        const c = document.createElement("canvas"); c.width = c.height = 24;
+        const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, 24, 24);
+        const d = x.getImageData(0, 0, 24, 24).data, bins = {};
+        let L = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const p = rgb2hsl(d[i], d[i + 1], d[i + 2]); L += p[2];
+          const k = Math.round(p[0] / 30) % 12 + (p[1] < .18 ? 100 : 0);
+          (bins[k] = bins[k] || []).push(p);
+        }
+        L /= d.length / 4;
+        const groups = Object.keys(bins).map(function (k) {
+          const g = bins[k], n = g.length, avg = function (j) { return g.reduce(function (s, p) { return s + p[j]; }, 0) / n; };
+          const hs = g.reduce(function (s, p) { return [s[0] + Math.cos(p[0] * Math.PI / 180), s[1] + Math.sin(p[0] * Math.PI / 180)]; }, [0, 0]);
+          return { n: n, h: (Math.atan2(hs[1], hs[0]) * 180 / Math.PI + 360) % 360, s: avg(1), l: avg(2), grey: +k >= 100 };
+        });
+        const dom = groups.slice().sort(function (a, b) { return b.n - a.n; })[0];
+        const vib = groups.filter(function (g) { return !g.grey; }).sort(function (a, b) { return b.s * Math.sqrt(b.n) * (1 - Math.abs(b.l - .55)) - a.s * Math.sqrt(a.n) * (1 - Math.abs(a.l - .55)); });
+        const v1 = vib[0] || { h: dom.h, s: .7 }, v2 = vib.find(function (g) { const dh = Math.abs(g.h - v1.h); return Math.min(dh, 360 - dh) > 40; });
+        const light = L > .66;
+        const pal = {
+          bg: light ? hsl2hex(dom.h, Math.min(dom.s, .25), .93) : hsl2hex(dom.grey ? v1.h : dom.h, Math.min(dom.s, .5), .075),
+          a: hsl2hex(v1.h, Math.max(v1.s, .72), light ? .46 : .6),
+          b: v2 ? hsl2hex(v2.h, Math.max(v2.s, .65), light ? .5 : .62) : hsl2hex(v1.h + 150, .7, light ? .5 : .62),
+          ink: light ? hsl2hex(dom.h, .25, .1) : hsl2hex(dom.h, .2, .95),
+          mute: light ? hsl2hex(dom.h, .12, .38) : hsl2hex(dom.h, .12, .66)
+        };
+        palCache[t.trackId] = pal; res(pal);
+      } catch (e) { res(artistOf(t).theme); }
+    };
+    img.onerror = function () { res(artistOf(t).theme); };
+    img.src = String(t.artworkUrl100 || "").replace(/\/\d+x\d+bb\./, "/60x60bb.");
+  });
+}
+
+// =========================================================
+//  MIX ステージ：流れている曲のジャケットが中央で揺れ、曲が変わるたびに世界の色ごと入れ替わる
+// =========================================================
+let stageOn = false, swayTl = null, stageToken = 0;
+function openStage(e) {
+  if (stageOn) return;
+  stageOn = true;
+  const st = $("#stage"); st.hidden = false; document.body.classList.add("staged");
+  if (lenis) lenis.stop();
+  if (HAS_GSAP && !REDUCE) {
+    const x = e && e.clientX != null ? e.clientX : innerWidth / 2, y = e && e.clientY != null ? e.clientY : innerHeight / 2;
+    gsap.fromTo(st, { clipPath: "circle(0% at " + x + "px " + y + "px)" }, { clipPath: "circle(150% at " + x + "px " + y + "px)", duration: 1.1, ease: "expo.inOut" });
+  }
+  GL.set(1, { a: "#ffffff", b: "#ffffff" });
+}
+function closeStage() {
+  if (!stageOn) return;
+  stageOn = false;
+  const done = function () {
+    $("#stage").hidden = true; document.body.classList.remove("staged");
+    if (lenis) lenis.start();
+    if (current) { applyTheme(current.theme); GL.set(current.gl, current.theme); } else { applyTheme(HUB_THEME); GL.set(0); }
+  };
+  if (HAS_GSAP && !REDUCE) gsap.to("#stage", { clipPath: "circle(0% at 50% 100%)", duration: 0.9, ease: "expo.inOut", onComplete: done }); else done();
+}
+$("#stageClose").addEventListener("click", closeStage);
+$("#stagePrev").addEventListener("click", function () { step(-1); });
+$("#stageNext").addEventListener("click", function () { step(1); });
+$("#stageAdd").addEventListener("click", function (e) { if (nowTrack) addToMy(nowTrack, e.currentTarget.querySelector("i") || e.currentTarget); });
+function splitLetters(s) { return esc(s).split("").map(function (c) { return c === " " ? '<span class="sp"> </span>' : '<span class="lt">' + c + "</span>"; }).join(""); }
+async function stageShow(t) {
+  const my = ++stageToken;
+  const a = artistOf(t);
+  const pal = await paletteOf(t);
+  if (my !== stageToken) return;
+  const idx = queue ? queue.indexOf(t) : -1;
+  // 新しい色の円が中央から広がる → 色・粒・ボタンがまとめて入れ替わる
+  const wipe = $("#swipe"); wipe.style.background = pal.bg;
+  const card = $("#scard"), old = card.cloneNode(true); old.id = ""; old.classList.add("old"); card.parentNode.appendChild(old);
+  $("#simg").src = bigArt(t.artworkUrl100);
+  $("#stitle").innerHTML = splitLetters(t.trackName);
+  $("#sartist").textContent = a.name + "  ／  " + (t.collectionName || "");
+  $("#sidx").textContent = (queueName || "NOW") + "  " + String(idx + 1).padStart(2, "0") + " / " + String(queue ? queue.length : 1).padStart(2, "0");
+  $("#srun").innerHTML = ("<span>" + esc(t.trackName) + " ✶ " + esc(a.name) + " ✶ </span>").repeat(4);
+  // これから流れる曲（6曲）
+  if (queue) $("#squeue").innerHTML = [1, 2, 3, 4, 5, 6].map(function (k) { const n = queue[(idx + k) % queue.length]; return '<img src="' + esc(bigArt(n.artworkUrl100).replace("600x600", "200x200")) + '" alt="">'; }).join("");
+  const apply = function () { applyTheme(pal); document.documentElement.style.setProperty("--sb2", pal.b); GL.set(1, pal); };
+  if (!HAS_GSAP || REDUCE) { old.remove(); apply(); return; }
+  gsap.timeline()
+    .fromTo(wipe, { clipPath: "circle(0% at 50% 50%)", opacity: 1 }, { clipPath: "circle(75% at 50% 50%)", duration: 0.9, ease: "expo.inOut" })
+    .add(apply, 0.45)
+    .to(wipe, { opacity: 0, duration: 0.6, ease: "power2.out" }, 0.95)
+    .to(old, { xPercent: -140, rotate: -28, scale: 0.6, opacity: 0, filter: "blur(8px)", duration: 0.8, ease: "expo.in", onComplete: function () { old.remove(); } }, 0)
+    .fromTo(card, { xPercent: 140, rotate: 24, scale: 1.25, opacity: 0 }, { xPercent: 0, rotate: 0, scale: 1, opacity: 1, duration: 1.3, ease: "expo.out" }, 0.55)
+    .fromTo("#stitle .lt", { yPercent: 120, rotate: 12, opacity: 0 }, { yPercent: 0, rotate: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.025 }, 0.7)
+    .fromTo("#sartist, #sidx", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.06 }, 0.85)
+    .fromTo("#squeue img", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.05 }, 0.9)
+    .fromTo(".sblob", { scale: 0.6 }, { scale: 1, duration: 1.6, ease: "elastic.out(1,.5)", stagger: 0.08 }, 0.5);
+  if (!swayTl) {   // ジャケットのゆれ（ゆっくりした3Dの揺れ＋拍のような小さな脈）
+    swayTl = gsap.timeline({ repeat: -1, yoyo: true })
+      .to("#sinner", { rotationY: 14, rotationX: -6, y: -14, duration: 2.6, ease: "sine.inOut" })
+      .to("#sinner", { rotationY: -12, rotationX: 7, y: 10, duration: 2.6, ease: "sine.inOut" });
+    gsap.to("#spulse", { scale: 1.035, duration: 0.235, ease: "power1.out", yoyo: true, repeat: -1 });
+    gsap.to("#srun span", { xPercent: -100, duration: 18, ease: "none", repeat: -1 });
+  } else { gsap.killTweensOf("#srun span"); gsap.fromTo("#srun span", { xPercent: 0 }, { xPercent: -100, duration: 18, ease: "none", repeat: -1 }); }
+}
+
+// =========================================================
+//  MY MIX：自分だけのプレイリスト（無料・登録不要。このブラウザに保存）
+// =========================================================
+let myMix = [];
+try { myMix = JSON.parse(localStorage.getItem("oshi-mymix") || "[]"); } catch (e) { myMix = []; }
+function saveMy() { try { localStorage.setItem("oshi-mymix", JSON.stringify(myMix)); } catch (e) {} renderMy(); }
+function slim(t) { return { trackId: t.trackId, trackName: t.trackName, artworkUrl100: t.artworkUrl100, previewUrl: t.previewUrl, collectionName: t.collectionName, collectionId: t.collectionId, trackViewUrl: t.trackViewUrl, _aid: t._aid, artistName: t.artistName }; }
+function addToMy(t, fromEl) {
+  if (myMix.some(function (m) { return m.trackId === t.trackId; })) { toast("もう MY MIX に入っています"); return; }
+  myMix.push(slim(t)); saveMy();
+  // ジャケットが MY MIX ボタンへ飛んでいく
+  const tray = [].slice.call(document.querySelectorAll(".myBtn")).filter(function (b) { return b.offsetParent; }).pop() || document.querySelector(".myBtn"), r1 = (fromEl || tray).getBoundingClientRect(), r2 = tray.getBoundingClientRect();
+  const fly = document.createElement("img"); fly.className = "fly"; fly.src = bigArt(t.artworkUrl100).replace("600x600", "200x200");
+  fly.style.left = r1.left + r1.width / 2 - 40 + "px"; fly.style.top = r1.top + r1.height / 2 - 40 + "px"; document.body.appendChild(fly);
+  if (HAS_GSAP && !REDUCE) {
+    gsap.timeline({ onComplete: function () { fly.remove(); } })
+      .to(fly, { x: r2.left + r2.width / 2 - (r1.left + r1.width / 2), y: r2.top + r2.height / 2 - (r1.top + r1.height / 2), scale: 0.25, rotate: 360, duration: 0.7, ease: "expo.in" })
+      .fromTo(tray, { scale: 1.25 }, { scale: 1, duration: 0.6, ease: "elastic.out(1,.4)" });
+  } else fly.remove();
+}
+function renderMy() {
+  document.querySelectorAll(".myCount").forEach(function (c) { c.textContent = myMix.length; });
+  $("#myList").innerHTML = myMix.length ? myMix.map(function (t, i) {
+    return '<li><img src="' + esc(bigArt(t.artworkUrl100).replace("600x600", "100x100")) + '" alt=""><span><b>' + esc(t.trackName) + "</b><small>" + esc(artistOf(t).name) + '</small></span><button data-i="' + i + '" aria-label="外す">✕</button></li>';
+  }).join("") : '<li class="empty">ジャケットの「＋」で曲を足していけます。</li>';
+  $("#myList").querySelectorAll("button").forEach(function (b) { b.onclick = function () { myMix.splice(+b.dataset.i, 1); saveMy(); }; });
+}
+document.querySelectorAll(".myBtn").forEach(function (b) { b.addEventListener("click", function () { $("#myPanel").classList.toggle("open"); }); });
+$("#myClose").addEventListener("click", function () { $("#myPanel").classList.remove("open"); });
+$("#myPlay").addEventListener("click", function (e) { if (!myMix.length) { toast("MY MIX が空です"); return; } $("#myPanel").classList.remove("open"); startMix(e, myMix.slice(), "MY MIX"); });
+$("#myShuffle").addEventListener("click", function (e) { if (!myMix.length) return; $("#myPanel").classList.remove("open"); startMix(e, shuffle(myMix.slice()), "MY MIX"); });
+$("#myClear").addEventListener("click", function () { myMix = []; saveMy(); });
+$("#myShare").addEventListener("click", function () {
+  const url = location.href.split("#")[0] + "#mix=" + myMix.map(function (t) { return t.trackId; }).join(",");
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast("MY MIX のリンクをコピーしました"); }, function () { toast(url); }); else toast(url);
+});
+// 共有リンク（#mix=id,id,...）で開いたら、その MY MIX を読み込む
+(async function loadShared() {
+  const m = location.hash.match(/#mix=([\d,]+)/); if (!m) return;
+  const ids = m[1].split(",").map(Number);
+  try {
+    const all = [].concat.apply([], await Promise.all(ARTISTS.map(fetchTracks)));
+    const list = ids.map(function (id) { return all.find(function (t) { return t.trackId === id; }); }).filter(Boolean);
+    if (list.length) { myMix = list.map(slim); saveMy(); toast("共有された MY MIX（" + list.length + "曲）を読み込みました"); }
+  } catch (e) {}
+})();
+renderMy();
 
 // ---------- ② Wikipediaで解説を取得 → 物語の最後の1文として表示 ----------
 async function loadWiki(name) {
