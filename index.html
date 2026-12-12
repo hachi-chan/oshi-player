@@ -335,7 +335,7 @@ body.staged .nav{visibility:hidden}
 #myList b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #myList small{font:500 10px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
 #myList button{width:32px;height:32px;border-radius:50%}
-.mybtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mybtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .mybtns .on{background:var(--a);color:var(--bg);border-color:var(--a)}
 
 /* ---------- スマホ ---------- */
@@ -435,8 +435,8 @@ body.staged .nav{visibility:hidden}
 <aside class="mypanel" id="myPanel">
   <div class="myhead"><h3>MY MIX</h3><button class="pill" id="myClose" data-hover>CLOSE ✕</button></div>
   <p class="mynote">ジャケットの「＋」で曲を集めて、自分だけの MIX を作れます（無料・登録なし。このブラウザに保存）。</p>
-  <ul id="myList"></ul>
   <div class="mybtns"><button class="pill on" id="myPlay" data-hover>▶ 順番に再生</button><button class="pill" id="myShuffle" data-hover>シャッフル</button><button class="pill" id="myShare" data-hover>共有リンクをコピー</button><button class="pill" id="myClear" data-hover>全部消す</button></div>
+  <ul id="myList"></ul>
 </aside>
 <div class="embed" id="embed" hidden>
   <div class="ytw"><div id="ytbox"></div></div>
