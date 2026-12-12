@@ -205,8 +205,9 @@ body[data-world=kg] .marq.m2{-webkit-text-stroke:0;color:var(--a);opacity:.9}
 .dock{grid-template-columns:auto minmax(0,1fr) auto auto;bottom:calc(18px + var(--sb))}
 .am{font:500 11px/1 "JetBrains Mono",monospace;color:var(--a);text-decoration:none;white-space:nowrap}
 @media (max-width:560px){
-  .dock{grid-template-columns:48px minmax(0,1fr);gap:10px 12px;padding:10px 12px 10px 10px;border-radius:24px;width:calc(100vw - 20px);bottom:calc(10px + var(--sb))}
-  .disc{width:48px;height:48px}
+  .dock{grid-template-columns:70px minmax(0,1fr);gap:10px 12px;padding:10px 12px 10px 10px;border-radius:24px;width:calc(100vw - 20px);bottom:calc(10px + var(--sb))}
+  .disc{width:48px;height:48px;margin-right:22px}
+  .disc.spin .vinyl{transform:translateX(20px)}
   .meta b{font-size:14px}
   .eq{display:none}
   .ctr{grid-column:1 / -1;justify-content:space-between;gap:8px;padding-top:2px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:10px}
@@ -249,7 +250,13 @@ body.mixing .navMix{background:var(--a);color:var(--bg);border-color:var(--a)}
 .embed p{font-size:11px;line-height:1.6;color:var(--mute);margin-top:8px}
 /* ジャケットは切り抜かない（角を少し丸めるだけ） */
 .card:hover .art,.card.now .art{border-radius:12px}
-.disc{border-radius:10px}.disc::after{display:none}.disc.spin{animation:none}
+.disc{border-radius:0;overflow:visible;background:none;margin-right:24px}.disc::after{display:none}.disc.spin{animation:none}
+/* レコード：ジャケット（四角のまま）の後ろから円盤が出てきて回る */
+.disc img{position:relative;z-index:1;border-radius:8px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.vinyl{position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 6px);transition:transform .9s var(--ease)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.2),transparent 14%,transparent 48%,rgba(255,255,255,.15) 58%,transparent 72%),radial-gradient(circle,var(--a) 0 15%,#0a0a0a 16% 19%,transparent 20%),repeating-radial-gradient(circle,#1c1c1c 0 1px,#0a0a0a 1.6px 3px);box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+.disc.spin .vinyl{transform:translateX(26px)}
+.disc.spin .vinyl::before{animation:spin 1.8s linear infinite}
 /* 上下の安全領域（iPhone の切り欠き） */
 .top{padding-top:calc(22px + var(--st))}
 .nav{padding-top:calc(18px + var(--st))}
@@ -338,6 +345,11 @@ body.staged .nav{visibility:hidden}
 .mybtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .mybtns .on{background:var(--a);color:var(--bg);border-color:var(--a)}
 
+.ic{width:1em;height:1em;fill:currentColor;display:block;flex:none}
+.play .ic{width:22px;height:22px}.skip .ic{width:16px;height:16px}
+.navMix .ic,#myPlay .ic{width:12px;height:12px}
+.bigmix .dot .ic{width:20px;height:20px;margin-left:2px}
+.play .ic path{transform:translateX(1px)}
 /* ---------- スマホ ---------- */
 #world,#hub{overflow-x:clip}
 #hub{min-height:100svh}
@@ -386,7 +398,7 @@ body.staged .nav{visibility:hidden}
 <!-- ===================== 入口 ===================== -->
 <main id="hub">
   <div class="top"><span class="brand">OSHI<i>/</i>PLAYER</span><span id="sign">FAN-MADE MUSIC PLAYER</span><span class="topr"><button class="pill myBtn" data-hover>MY MIX <b class="myCount">0</b></button><button class="pill mag" id="openAbout0" data-hover>ABOUT</button></span></div>
-  <div class="lead"><h1>3組の推しを、<br><em>3つの世界</em>で聴く。</h1><div><p>光の粒、溶ける色、走る文字。それぞれの音に合わせて、見た目も動きも作り分けた試聴プレーヤーです。扉を選ぶか、PLAY MIX で推し曲（PICKS）から続けて聴いてください。</p><button class="mixBtn bigmix" data-hover><span class="dot">▶</span><span>PLAY MIX<small>3組の全曲から40曲をシャッフル。曲ごとに世界の色が変わる</small></span></button></div></div>
+  <div class="lead"><h1>3組の推しを、<br><em>3つの世界</em>で聴く。</h1><div><p>光の粒、溶ける色、走る文字。それぞれの音に合わせて、見た目も動きも作り分けた試聴プレーヤーです。扉を選ぶか、PLAY MIX で推し曲（PICKS）から続けて聴いてください。</p><button class="mixBtn bigmix" data-hover><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span>PLAY MIX<small>3組の全曲から40曲をシャッフル。曲ごとに世界の色が変わる</small></span></button></div></div>
   <div class="doors" id="doors"></div>
   <div class="hubfoot"><span>非公式のファンメイド作品です。試聴は各30秒（Apple Music のプレビュー）。</span><span id="clock"></span></div>
 </main>
@@ -395,7 +407,7 @@ body.staged .nav{visibility:hidden}
 <main id="world" hidden>
   <nav class="nav">
     <button class="pill mag" id="toIndex" data-hover>← INDEX</button>
-    <div class="navr"><button class="pill mag mixBtn navMix" data-hover>▶ MIX</button><button class="pill myBtn navMy" data-hover>MY <b class="myCount">0</b></button><div class="dots" id="dots"></div><button class="pill mag" id="openLog" data-hover>ABOUT</button></div>
+    <div class="navr"><button class="pill mag mixBtn navMix" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>MIX</button><button class="pill myBtn navMy" data-hover>MY <b class="myCount">0</b></button><div class="dots" id="dots"></div><button class="pill mag" id="openLog" data-hover>ABOUT</button></div>
   </nav>
   <section class="hero" id="hero">
     <div class="marq m1" id="m1" style="top:10vh"></div>
@@ -417,10 +429,10 @@ body.staged .nav{visibility:hidden}
 </main>
 
 <div class="dock" id="dock">
-  <div class="disc" id="disc"><img id="nowImg" alt=""></div>
+  <div class="disc" id="disc"><i class="vinyl"></i><img id="nowImg" alt=""></div>
   <div class="meta"><b id="nowTitle">曲を選んでください</b><span id="nowArtist"></span><div class="bar"><i id="progress"></i></div><em id="mixLabel"></em></div>
   <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
-  <div class="ctr"><button class="mode" id="modeBtn" data-hover title="30秒プレビュー／フル再生の切り替え">30s</button><button class="skip" id="prevBtn" aria-label="前の曲" data-hover>⏮</button><button class="play mag" id="playBtn" disabled data-hover aria-label="再生">▶</button><button class="skip" id="nextBtn" aria-label="次の曲" data-hover>⏭</button></div>
+  <div class="ctr"><button class="mode" id="modeBtn" data-hover title="30秒プレビュー／フル再生の切り替え">30s</button><button class="skip" id="prevBtn" aria-label="前の曲" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 6v12a.9.9 0 0 1-1.38.76L9 12.76a.9.9 0 0 1 0-1.52l9.12-6A.9.9 0 0 1 19.5 6z"/></svg></button><button class="play mag" id="playBtn" disabled data-hover aria-label="再生"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button><button class="skip" id="nextBtn" aria-label="次の曲" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16.9" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 6v12a.9.9 0 0 0 1.38.76L15 12.76a.9.9 0 0 0 0-1.52l-9.12-6A.9.9 0 0 0 4.5 6z"/></svg></button></div>
 </div>
 <section id="stage" hidden aria-label="MIX">
   <div class="sbg"><i class="sblob b1"></i><i class="sblob b2"></i><i class="sblob b3"></i></div>
@@ -429,13 +441,13 @@ body.staged .nav{visibility:hidden}
   <header class="stop"><span class="brand">OSHI<i>/</i>MIX</span><span id="sidx"></span><span class="sr"><button class="pill myBtn" data-hover>MY MIX <b class="myCount">0</b></button><button class="pill" id="stageClose" data-hover>CLOSE ✕</button></span></header>
   <div class="scenter"><div id="spulse"><div id="sinner"><div class="scard" id="scard"><img id="simg" alt=""></div></div></div></div>
   <div class="sinfo"><h2 id="stitle"></h2><p id="sartist"></p><div class="sbarw"><i id="sbar"></i></div>
-    <div class="sctl"><button class="skip" id="stagePrev" aria-label="前の曲" data-hover>⏮</button><button class="pill" id="stageAdd" data-hover><i>＋</i> MY MIX に追加</button><button class="skip" id="stageNext" aria-label="次の曲" data-hover>⏭</button></div></div>
+    <div class="sctl"><button class="skip" id="stagePrev" aria-label="前の曲" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 6v12a.9.9 0 0 1-1.38.76L9 12.76a.9.9 0 0 1 0-1.52l9.12-6A.9.9 0 0 1 19.5 6z"/></svg></button><button class="pill" id="stageAdd" data-hover><i>＋</i> MY MIX に追加</button><button class="skip" id="stageNext" aria-label="次の曲" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="16.9" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 6v12a.9.9 0 0 0 1.38.76L15 12.76a.9.9 0 0 0 0-1.52l-9.12-6A.9.9 0 0 0 4.5 6z"/></svg></button></div></div>
   <div class="squeue"><small>UP NEXT</small><div id="squeue"></div></div>
 </section>
 <aside class="mypanel" id="myPanel">
   <div class="myhead"><h3>MY MIX</h3><button class="pill" id="myClose" data-hover>CLOSE ✕</button></div>
   <p class="mynote">ジャケットの「＋」で曲を集めて、自分だけの MIX を作れます（無料・登録なし。このブラウザに保存）。</p>
-  <div class="mybtns"><button class="pill on" id="myPlay" data-hover>▶ 順番に再生</button><button class="pill" id="myShuffle" data-hover>シャッフル</button><button class="pill" id="myShare" data-hover>共有リンクをコピー</button><button class="pill" id="myClear" data-hover>全部消す</button></div>
+  <div class="mybtns"><button class="pill on" id="myPlay" data-hover><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>順番に再生</button><button class="pill" id="myShuffle" data-hover>シャッフル</button><button class="pill" id="myShare" data-hover>共有リンクをコピー</button><button class="pill" id="myClear" data-hover>全部消す</button></div>
   <ul id="myList"></ul>
 </aside>
 <div class="embed" id="embed" hidden>
@@ -960,6 +972,9 @@ AUD[1].setAttribute("playsinline", ""); AUD[1].preload = "auto";
 let ci = 0;
 function cur() { return AUD[ci]; }
 const playBtn = $("#playBtn");
+// 再生ボタンの絵は SVG で描く（文字の ▶ や ❚❚ は iPhone で絵文字になってしまうため）
+const ICONS = { play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>', pause: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>', none: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="2.4" rx="1.2"/></svg>' };
+function setPlayIcon(k) { playBtn.innerHTML = ICONS[k]; playBtn.setAttribute("aria-label", k === "pause" ? "一時停止" : "再生"); }
 let nowTrack = null;
 let queue = null;                 // MIX／MY MIX の曲の並び（null なら、いま見ている世界の曲）
 let queueName = "";               // "MIX" か "MY MIX"
@@ -988,7 +1003,7 @@ function playSrc(t) {
     if (HAS_GSAP) gsap.to(old, { volume: 0, playbackRate: 0.55, duration: 0.9, ease: "power2.in", onComplete: function () { old.pause(); old.playbackRate = 1; } });
     else old.pause();
   }
-  nx.play().then(fadeIn).catch(function () { setLoading(false); log("再生", "t3", "自動再生できませんでした。▶を押してください", false); });
+  nx.play().then(fadeIn).catch(function () { setLoading(false); log("再生", "t3", "自動再生できませんでした。再生ボタンを押してください", false); });
   preloadNext();
 }
 // 次の曲を、空いている方の audio で先に読み込んでおく（すぐ流れるように）
@@ -1013,7 +1028,7 @@ function select(t, fromQueue) {
   if (fullMode && (ytOf(t) || !queue)) { cur().pause(); showEmbed(t); return; }
   hideEmbed();
   if (!t.previewUrl) {
-    cur().pause(); playBtn.disabled = true; playBtn.textContent = "—";
+    cur().pause(); playBtn.disabled = true; setPlayIcon("none");
     log("再生", "t3", "「" + t.trackName + "」には試聴がありません", false); return;
   }
   playBtn.disabled = false;
@@ -1039,7 +1054,7 @@ function showEmbed(t) {
   box.classList.remove("yt"); ytStop();
   if (!t.trackId || !t.collectionId) { box.hidden = true; return; }
   box.querySelector("iframe").src = embedUrl(t);
-  playBtn.disabled = true; playBtn.textContent = "♪";
+  playBtn.disabled = true; setPlayIcon("pause");
   log("再生", "t3", "「" + t.trackName + "」を Apple Music の埋め込みで開きました", true);
 }
 function hideEmbed() { const box = $("#embed"); ytStop(); if (box.hidden) return; box.hidden = true; box.querySelector("iframe").removeAttribute("src"); }
@@ -1055,8 +1070,8 @@ window.onYouTubeIframeAPIReady = function () {
     events: {
       onReady: function () { ytReady = true; if (ytWant) yt.loadVideoById(ytWant); },
       onStateChange: function (e) {
-        if (e.data === 1) { playBtn.textContent = "❚❚"; document.body.classList.add("playing"); $("#eq").classList.add("on"); }
-        if (e.data === 2) { playBtn.textContent = "▶"; document.body.classList.remove("playing"); $("#eq").classList.remove("on"); }
+        if (e.data === 1) { setPlayIcon("pause"); document.body.classList.add("playing"); $("#eq").classList.add("on"); $("#disc").classList.add("spin"); }
+        if (e.data === 2) { setPlayIcon("play"); document.body.classList.remove("playing"); $("#eq").classList.remove("on"); $("#disc").classList.remove("spin"); }
         if (e.data === 0 && AUTO_NEXT) step(1);
       } } });
 };
@@ -1140,8 +1155,8 @@ dockRO.observe($("#dock"));
 $("#prevBtn").addEventListener("click", function () { step(-1); });
 $("#nextBtn").addEventListener("click", function () { step(1); });
 AUD.forEach(function (m) {
-  m.addEventListener("play", function () { if (m !== cur()) return; playBtn.textContent = "❚❚"; $("#disc").classList.add("spin"); $("#eq").classList.add("on"); document.body.classList.add("playing"); });
-  m.addEventListener("pause", function () { if (m !== cur()) return; playBtn.textContent = "▶"; $("#disc").classList.remove("spin"); $("#eq").classList.remove("on"); document.body.classList.remove("playing"); });
+  m.addEventListener("play", function () { if (m !== cur()) return; setPlayIcon("pause"); $("#disc").classList.add("spin"); $("#eq").classList.add("on"); document.body.classList.add("playing"); });
+  m.addEventListener("pause", function () { if (m !== cur()) return; setPlayIcon("play"); $("#disc").classList.remove("spin"); $("#eq").classList.remove("on"); document.body.classList.remove("playing"); });
   m.addEventListener("ended", function () { if (m !== cur()) return; m.dispatchEvent(new Event("pause")); if (AUTO_NEXT) step(1); });
   m.addEventListener("timeupdate", function () {
     if (m !== cur()) return;
